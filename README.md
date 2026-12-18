@@ -6,6 +6,8 @@ It runs entirely in the browser on a mock events API with generated data, so the
 
 ![CI](https://github.com/Diya-sri/event-planner-dashboard/actions/workflows/ci.yml/badge.svg)
 
+**Live demo:** https://diya-sri.github.io/event-planner-dashboard/
+
 ## What it does
 
 | Page | What you can do |
@@ -33,7 +35,7 @@ It runs entirely in the browser on a mock events API with generated data, so the
 - **React Hook Form + Zod** for the multi-step form and its validation rules
 - **Recharts** for charts
 - **Vitest + React Testing Library + axe-core** for tests
-- **GitHub Actions** for CI, **Netlify** for hosting
+- **GitHub Actions** for CI, **GitHub Pages** for hosting
 
 ## How it is built
 
@@ -89,7 +91,7 @@ npm run build      # production build in dist/
 
 ## Deploy
 
-The repo includes `netlify.toml`. In Netlify, choose **Add new site → Import an existing project**, pick this GitHub repo, and it uses the build command and SPA redirect from that file.
+`.github/workflows/pages.yml` builds the app and publishes it to GitHub Pages on every push to `main`, at `https://diya-sri.github.io/event-planner-dashboard/`. To turn it on for a copy of this repo, set **Settings → Pages → Source** to **GitHub Actions**. The workflow sets the base path to the repo name and copies `index.html` to `404.html`, so links straight to a page like `/events` still load.
 
 ## Notes
 
