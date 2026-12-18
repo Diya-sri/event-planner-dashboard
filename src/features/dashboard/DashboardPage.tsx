@@ -5,7 +5,8 @@ import {
 import { useOverview } from '../../api/queries';
 import { ChartCard } from '../../components/ChartCard';
 import { KpiTile } from '../../components/KpiTile';
-import { ErrorState, LoadingState, errorMessage } from '../../components/States';
+import { DashboardSkeleton } from '../../components/Skeleton';
+import { ErrorState, errorMessage } from '../../components/States';
 import { formatCurrency, formatNumber, formatPercent, formatShortDate } from '../../lib/format';
 import { cancellationRate, conversionRate, percentChange } from '../../lib/metrics';
 
@@ -45,7 +46,7 @@ export function DashboardPage() {
       </div>
 
       {isPending ? (
-        <LoadingState label="Loading activity" />
+        <DashboardSkeleton label="Loading activity" />
       ) : isError ? (
         <ErrorState message={errorMessage(error)} onRetry={() => void refetch()} />
       ) : (

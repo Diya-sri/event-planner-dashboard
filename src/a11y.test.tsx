@@ -21,6 +21,17 @@ describe('accessibility (axe-core)', () => {
     expect(await violations(container)).toEqual([]);
   });
 
+  it.each([
+    ['overview', '/', () => screen.findByText('Registrations', { selector: 'dt' })],
+    ['event list', '/events', () => screen.findByRole('table')],
+  ])('%s page has no violations in the dark theme', async (_name, route, ready) => {
+    window.localStorage.setItem('event-planner:theme', 'dark');
+    const { container } = renderApp(route);
+    await ready();
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(await violations(container)).toEqual([]);
+  });
+
   it('builder errors are still accessible', async () => {
     const { container, user } = renderApp('/events/new');
     await screen.findByLabelText('Event name');

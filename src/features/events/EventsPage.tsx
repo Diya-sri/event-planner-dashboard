@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useEvents, useSetRegistration } from '../../api/queries';
 import { RegistrationSwitch } from '../../components/RegistrationSwitch';
-import { EmptyState, ErrorState, LoadingState, errorMessage } from '../../components/States';
+import { TableSkeleton } from '../../components/Skeleton';
+import { EmptyState, ErrorState, errorMessage } from '../../components/States';
 import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { formatCurrency, formatDate, formatNumber, formatPercent } from '../../lib/format';
@@ -151,7 +152,7 @@ export function EventsPage() {
         )}
 
         {isPending ? (
-          <LoadingState label="Loading events" />
+          <TableSkeleton label="Loading events" />
         ) : isError ? (
           <ErrorState message={errorMessage(error)} onRetry={() => void refetch()} />
         ) : result && result.total === 0 ? (

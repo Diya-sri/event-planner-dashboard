@@ -3,6 +3,7 @@ import { NavLink, Route, Routes, Link } from 'react-router-dom';
 import { useResetDemoData } from './api/queries';
 import { EmptyState, LoadingState } from './components/States';
 import { useToast } from './components/Toast';
+import { ThemeToggle } from './theme/ThemeToggle';
 
 // Each page loads on demand, so the charting library is only downloaded on pages with charts.
 const DashboardPage = lazy(() => import('./features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })));
@@ -29,6 +30,8 @@ export function App() {
           <NavLink to="/events" end>Events</NavLink>
           <NavLink to="/events/new">New event</NavLink>
         </nav>
+        <span className="topbar__spacer" />
+        <ThemeToggle />
       </header>
       <main id="main" tabIndex={-1} className="main">
         <Suspense fallback={<LoadingState label="Loading page" />}>
