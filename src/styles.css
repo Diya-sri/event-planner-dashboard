@@ -122,9 +122,9 @@ input[aria-invalid='true'] { border-color: var(--bad); }
 
 .table-scroll { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.table th, .table td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.table th, .table td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
 .table thead th { font-size: 0.78rem; color: var(--text); font-weight: 700; border-bottom: 2px solid var(--text); white-space: nowrap; background: var(--surface); position: sticky; top: 0; }
-.table tbody th { font-weight: 500; min-width: 210px; }
+.table tbody th { font-weight: 500; min-width: 190px; }
 .table tbody th a { font-weight: 600; text-decoration: none; }
 .table tbody th a:hover { text-decoration: underline; }
 .table tbody tr:hover, .table tbody tr.is-selected { background: var(--primary-soft); }
