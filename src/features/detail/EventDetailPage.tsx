@@ -78,8 +78,8 @@ export function EventDetailPage() {
 
       <dl className="kpi-grid">
         <KpiTile label="Registrations (30 days)" value={formatNumber(totals.registrations)} />
-        <KpiTile label="Ticket revenue (30 days)" value={formatCurrency(totals.revenueCents)} />
-        <KpiTile label="Seats filled" value={e.status === 'draft' ? '–' : `${formatNumber(e.seatsTaken)} of ${formatNumber(e.capacity)}`} />
+        <KpiTile label="Ticket revenue (30 days)" value={formatCurrency(totals.revenueCents, { compact: true })} />
+        <KpiTile label="Seats filled" value={e.status === 'draft' ? '–' : `${formatNumber(e.seatsTaken)}/${formatNumber(e.capacity)}`} />
         <KpiTile label="Fill rate" value={formatPercent(e.status === 'draft' ? null : fillRate(e.seatsTaken, e.capacity))} />
         <KpiTile label="Page views" value={formatNumber(totals.views)} />
         <KpiTile label="Conversion rate" value={formatPercent(conversionRate(totals))} />
@@ -109,13 +109,13 @@ export function EventDetailPage() {
           >
             <ResponsiveContainer width="100%" height={280}>
               <ComposedChart data={series.data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--grid)" />
+                <CartesianGrid stroke="var(--grid)" vertical={false} />
                 <XAxis dataKey="date" tickFormatter={formatShortDate} minTickGap={24} fontSize={12} />
                 <YAxis yAxisId="reg" allowDecimals={false} fontSize={12} width={40} />
                 <YAxis yAxisId="views" orientation="right" tickFormatter={(v: number) => formatNumber(v, { compact: true })} fontSize={12} width={48} />
                 <Tooltip labelFormatter={(d) => formatShortDate(String(d))} formatter={(v, name) => [formatNumber(Number(v)), name]} />
-                <Legend />
-                <Bar yAxisId="reg" dataKey="registrations" name="Registrations" fill="var(--chart-1)" radius={[3, 3, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: 13 }} />
+                <Bar yAxisId="reg" dataKey="registrations" name="Registrations" fill="var(--chart-1)" maxBarSize={14} />
                 <Line yAxisId="views" type="monotone" dataKey="views" name="Page views" stroke="var(--chart-2)" strokeWidth={2} dot={false} strokeDasharray="5 3" />
               </ComposedChart>
             </ResponsiveContainer>

@@ -13,7 +13,7 @@ describe('Overview dashboard', () => {
     renderApp('/', api);
     await screen.findByText('Registrations', { selector: 'dt' });
     expect(within(kpi('Registrations')).getByText(formatNumber(expected.totals.registrations))).toBeInTheDocument();
-    expect(within(kpi('Ticket revenue')).getByText(formatCurrency(expected.totals.revenueCents))).toBeInTheDocument();
+    expect(within(kpi('Ticket revenue')).getByText(formatCurrency(expected.totals.revenueCents, { compact: true }))).toBeInTheDocument();
     expect(within(kpi('Registrations')).getByText(/vs previous period/)).toBeInTheDocument();
   });
 
@@ -24,7 +24,7 @@ describe('Overview dashboard', () => {
     await screen.findByText('Registrations', { selector: 'dt' });
     await user.click(screen.getByRole('button', { name: '7 days' }));
     expect(screen.getByRole('button', { name: '7 days' })).toHaveAttribute('aria-pressed', 'true');
-    expect(await within(kpi('Ticket revenue')).findByText(formatCurrency(week.totals.revenueCents))).toBeInTheDocument();
+    expect(await within(kpi('Ticket revenue')).findByText(formatCurrency(week.totals.revenueCents, { compact: true }))).toBeInTheDocument();
     expect(screen.getByTestId('location')).toHaveTextContent('/?range=7');
   });
 
